@@ -22,7 +22,8 @@ public enum TurretType {
     BASIC("turret_mekanism", "turret_basic", 200, 6.0D, 64, 1.0D, 1.0D, 1.0D),
     ADVANCED("turret_mekanism", "turret_advanced", 250, 8.0D, 72, 0.8D, 1.1D, 1.05D),
     ELITE("turret_mekanism", "turret_elite", 300, 10.0D, 80, 0.6D, 1.2D, 1.1D),
-    ULTIMATE("turret_mekanism", "turret_ultimate", 400, 14.0D, 96, 0.4D, 1.35D, 1.2D);
+    ULTIMATE("turret_mekanism", "turret_ultimate", 400, 14.0D, 96, 0.4D, 1.35D, 1.2D),
+    ORITECH("turret_oritech", 200, 6.0D, 64, 1.0D, 1.0D, 1.0D);
 
     public final int defaultHealth;
     public final double defaultArmor;
@@ -59,6 +60,7 @@ public enum TurretType {
             case BRASS -> "create";
             case STEEL -> "immersiveengineering";
             case BASIC, ADVANCED, ELITE, ULTIMATE -> "mekanism";
+            case ORITECH -> "oritech";
             default -> null;
         };
     }

@@ -12,7 +12,6 @@ import software.bernie.geckolib.core.animation.AnimationState;
 /*import software.bernie.geckolib.animation.AnimationState;
 *///?}
 import software.bernie.geckolib.renderer.GeoItemRenderer;
-import software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer;
 //? if forge {
 import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 //?} else {
@@ -58,6 +57,6 @@ public class TurretItemRenderer extends GeoItemRenderer<TurretItem> {
                 }
             }
         });
-        addRenderLayer(new AutoGlowingGeoLayer<>(this));
+        addRenderLayer(new TurretGlowLayer<>(this));
     }
 }

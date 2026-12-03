@@ -31,7 +31,6 @@ import org.joml.Vector2f;
 import org.joml.Vector3f;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
-import software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer;
 
 import java.util.List;
 
@@ -39,7 +38,7 @@ public class TurretRenderer extends GeoEntityRenderer<TurretEntity> {
     public TurretRenderer(EntityRendererProvider.Context context) {
         super(context, new TurretModel());
         addRenderLayer(new TurretPaintLayer(this));
-        addRenderLayer(new AutoGlowingGeoLayer<>(this));
+        addRenderLayer(new TurretGlowLayer<>(this));
     }
 
     @Override

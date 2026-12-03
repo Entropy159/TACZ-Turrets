@@ -213,11 +213,11 @@ public class TurretPaintLayer extends GeoRenderLayer<TurretEntity> {
         return (abgr & 0xFF) * 0.299F + (abgr >> 8 & 0xFF) * 0.587F + (abgr >> 16 & 0xFF) * 0.114F;
     }
 
-    private static boolean painted(NativeImage mask, int x, int y) {
+    static boolean painted(NativeImage mask, int x, int y) {
         return x < mask.getWidth() && y < mask.getHeight() && (mask.getPixelRGBA(x, y) >>> 24) > 0;
     }
 
-    private static NativeImage read(ResourceLocation location) throws IOException {
+    static NativeImage read(ResourceLocation location) throws IOException {
         try (InputStream stream = Minecraft.getInstance().getResourceManager().open(location)) {
             return NativeImage.read(stream);
         }

@@ -65,6 +65,8 @@ The Steel turret is for the [Immersive Engineering](https://www.curseforge.com/m
 
 The Basic, Advanced, Elite and Ultimate turrets are for the [Mekanism](https://www.curseforge.com/minecraft/mc-mods/mekanism) mod.
 
+The Oritech turret is for the [Oritech](https://www.curseforge.com/minecraft/mc-mods/oritech) mod on NeoForge 1.21.1.
+
 Each turret uses the stats below. Fire rate stats are off by default and need `fireRateStats`. Turn on `identicalTurrets` to give them all the Modern turret's stats and recipe.
 
 | Turret | Health | Armor | Range | Reload | Fire rate |
@@ -79,6 +81,7 @@ Each turret uses the stats below. Fire rate stats are off by default and need `f
 | Advanced | 250 | 8 | 72 | 1.1x | 1.05x |
 | Elite | 300 | 10 | 80 | 1.2x | 1.1x |
 | Ultimate | 400 | 14 | 96 | 1.35x | 1.2x |
+| Oritech | 200 | 6 | 64 | 1x | 1x |
 
 ## Sentry Turrets
 
@@ -110,7 +113,7 @@ Loadouts are datapack files in `data/<namespace>/sentry_loadouts/`. A sentry wit
 
 | Field | Default | Meaning |
 | --- | --- | --- |
-| `types` | all | Turret types to pick from: `modern`, `industrial`, `scrap`, `tactical`, `brass` (Create), `steel` (Immersive Engineering), `basic`, `advanced`, `elite`, `ultimate` (Mekanism). Mod addon turrets only spawn when `moddedSentryTurrets` is on. |
+| `types` | all | Turret types to pick from: `modern`, `industrial`, `scrap`, `tactical`, `brass` (Create), `steel` (Immersive Engineering), `basic`, `advanced`, `elite`, `ultimate` (Mekanism), `oritech` (Oritech). Mod addon turrets only spawn when `moddedSentryTurrets` is on. |
 | `hostile` | `true` | `true` shoots players on sight, `false` only shoots back. |
 | `guns` | required | Weighted list. An entry names a gun (`"gun": "tacz:ak47"`), a TACZ gun type (`"type": "rifle"`), or neither for any gun. |
 | `ammo` | infinite | Rounds it spawns with, as `{"min": 60, "max": 180}`. Leave it out for infinite ammo. |
@@ -183,3 +186,5 @@ The Brass turret's cogwheel model and texture are from [Create](https://github.c
 The Steel turret's textures are from [Immersive Engineering](https://github.com/BluSunrize/ImmersiveEngineering).
 
 The Mekanism turrets' textures are from [Mekanism](https://github.com/mekanism/Mekanism).
+
+The Oritech turret's textures are from [Oritech](https://github.com/Rearth/Oritech).

@@ -86,6 +86,7 @@
   "command.tacz_turrets.trusted_list": "信頼しているプレイヤー（%s人）：%s",
   "gui.tacz_turrets.allies": "味方",
   "gui.tacz_turrets.allies.ally": "味方",
+  "gui.tacz_turrets.allies.team": "チーム",
   "gui.tacz_turrets.allies.empty": "オンラインの他のプレイヤーはいません。",
   "subtitles.tacz_turrets.turret_place": "タレットが設置される",
   "subtitles.tacz_turrets.turret_pickup": "タレットが回収される",

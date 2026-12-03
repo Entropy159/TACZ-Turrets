@@ -86,6 +86,7 @@
   "command.tacz_turrets.trusted_list": "%s 名受信任的玩家：%s",
   "gui.tacz_turrets.allies": "盟友",
   "gui.tacz_turrets.allies.ally": "盟友",
+  "gui.tacz_turrets.allies.team": "隊伍",
   "gui.tacz_turrets.allies.empty": "沒有其他線上玩家。",
   "subtitles.tacz_turrets.turret_place": "砲塔部署",
   "subtitles.tacz_turrets.turret_pickup": "砲塔收回",

@@ -86,6 +86,7 @@
   "command.tacz_turrets.trusted_list": "Důvěryhodní hráči (%s): %s",
   "gui.tacz_turrets.allies": "Spojenci",
   "gui.tacz_turrets.allies.ally": "Spojenec",
+  "gui.tacz_turrets.allies.team": "Tým",
   "gui.tacz_turrets.allies.empty": "Žádní další hráči nejsou online.",
   "subtitles.tacz_turrets.turret_place": "Věž rozmístěna",
   "subtitles.tacz_turrets.turret_pickup": "Věž sebrána",

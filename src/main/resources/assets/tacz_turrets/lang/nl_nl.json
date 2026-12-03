@@ -86,6 +86,7 @@
   "command.tacz_turrets.trusted_list": "%s vertrouwde speler(s): %s",
   "gui.tacz_turrets.allies": "Bondgenoten",
   "gui.tacz_turrets.allies.ally": "Bondgenoot",
+  "gui.tacz_turrets.allies.team": "Team",
   "gui.tacz_turrets.allies.empty": "Geen andere spelers online.",
   "subtitles.tacz_turrets.turret_place": "Geschutstoren geplaatst",
   "subtitles.tacz_turrets.turret_pickup": "Geschutstoren opgepakt",

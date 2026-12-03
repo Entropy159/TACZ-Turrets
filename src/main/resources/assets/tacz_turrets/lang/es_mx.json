@@ -86,6 +86,7 @@
   "command.tacz_turrets.trusted_list": "%s jugador(es) de confianza: %s",
   "gui.tacz_turrets.allies": "Aliados",
   "gui.tacz_turrets.allies.ally": "Aliado",
+  "gui.tacz_turrets.allies.team": "Equipo",
   "gui.tacz_turrets.allies.empty": "No hay otros jugadores en línea.",
   "subtitles.tacz_turrets.turret_place": "Torreta desplegada",
   "subtitles.tacz_turrets.turret_pickup": "Torreta recogida",

@@ -29,7 +29,7 @@ public class CreativeTabRegistry {
             .displayItems((parameters, output) -> {
                 output.accept(BlockItemBuilder.create(ModItems.WORKBENCH_211.get()).setId(TACZTurrets.id("turret_workbench")).build());
                 ItemRegistry.ITEMS.getEntries().forEach(item -> {
-                    if (!(item.get() instanceof TurretItem turret) || TACZTurretsConfig.enabled(turret.getType())) output.accept(item.get());
+                    if (!(item.get() instanceof TurretItem turret) || TACZTurretsConfig.enabledOnServer(turret.getType())) output.accept(item.get());
                 });
             })
             .build());

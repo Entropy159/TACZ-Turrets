@@ -77,7 +77,7 @@ public class TACZTurrets {
 
     public void addCreative(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == ModCreativeTabs.OTHER_TAB.getKey()) ItemRegistry.TURRETS.forEach((type, item) -> {
-            if (TACZTurretsConfig.enabled(type)) event.accept(item.get());
+            if (TACZTurretsConfig.enabledOnServer(type)) event.accept(item.get());
         });
     }
 

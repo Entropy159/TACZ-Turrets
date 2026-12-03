@@ -46,18 +46,20 @@ public class TurretMenu extends AbstractContainerMenu {
     private final @Nullable TurretEntity turret;
     private final String ownerName;
     private final Set<UUID> allies;
+    private final Set<UUID> teammates;
     private final boolean canModify;
 
     public TurretMenu(int containerId, Inventory playerInventory, FriendlyByteBuf buf) {
-        this(containerId, playerInventory, clientTurret(playerInventory, buf), new TurretLayout(buf.readByte(), buf.readByte()), buf.readUtf(), buf.readCollection(HashSet::new, in -> in.readUUID()), buf.readBoolean());
+        this(containerId, playerInventory, clientTurret(playerInventory, buf), new TurretLayout(buf.readByte(), buf.readByte()), buf.readUtf(), buf.readCollection(HashSet::new, in -> in.readUUID()), buf.readCollection(HashSet::new, in -> in.readUUID()), buf.readBoolean());
     }
 
-    public TurretMenu(int containerId, Inventory playerInventory, @Nullable TurretEntity turret, TurretLayout layout, String ownerName, Set<UUID> allies, boolean canModify) {
+    public TurretMenu(int containerId, Inventory playerInventory, @Nullable TurretEntity turret, TurretLayout layout, String ownerName, Set<UUID> allies, Set<UUID> teammates, boolean canModify) {
         super(MenuRegistry.TURRET.get(), containerId);
         this.turret = turret;
         this.ownerName = ownerName;
         this.canModify = canModify;
         this.allies = new HashSet<>(allies);
+        this.teammates = teammates;
         this.layout = layout;
         this.container = turret == null ? new SimpleContainer(layout.ammoSlots + TurretContainer.FIRST_AMMO_SLOT) : new TurretContainer(turret, layout.ammoSlots);
         this.data = turret == null || playerInventory.player.level().isClientSide() ? new SimpleContainerData(DATA_SIZE) : new TurretMenuData(turret);
@@ -136,6 +138,10 @@ public class TurretMenu extends AbstractContainerMenu {
 
     public boolean isAlly(UUID target) {
         return allies.contains(target);
+    }
+
+    public boolean isTeammate(UUID target) {
+        return teammates.contains(target);
     }
 
     public void toggleAllyLocally(UUID target) {

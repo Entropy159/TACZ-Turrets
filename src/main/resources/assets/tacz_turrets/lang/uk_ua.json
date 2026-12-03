@@ -86,6 +86,7 @@
   "command.tacz_turrets.trusted_list": "Довірені гравці (%s): %s",
   "gui.tacz_turrets.allies": "Союзники",
   "gui.tacz_turrets.allies.ally": "Союзник",
+  "gui.tacz_turrets.allies.team": "Команда",
   "gui.tacz_turrets.allies.empty": "Інших гравців немає в мережі.",
   "subtitles.tacz_turrets.turret_place": "Турель розгорнуто",
   "subtitles.tacz_turrets.turret_pickup": "Турель підібрано",

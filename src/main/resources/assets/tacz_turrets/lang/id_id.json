@@ -86,6 +86,7 @@
   "command.tacz_turrets.trusted_list": "%s pemain tepercaya: %s",
   "gui.tacz_turrets.allies": "Sekutu",
   "gui.tacz_turrets.allies.ally": "Sekutu",
+  "gui.tacz_turrets.allies.team": "Tim",
   "gui.tacz_turrets.allies.empty": "Tidak ada pemain lain yang daring.",
   "subtitles.tacz_turrets.turret_place": "Turet dipasang",
   "subtitles.tacz_turrets.turret_pickup": "Turet diambil",

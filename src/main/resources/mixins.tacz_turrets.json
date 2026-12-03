@@ -7,6 +7,7 @@
     "AmmoCheckMixin",
     "BulletProtectionMixin",
     "ChunkGeneratorMixin",
+    "CreativeModeTabsAccessor",
     "DeathMessageMixin",
     "FireRateMixin",
     "InaccuracyMixin",

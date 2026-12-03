@@ -86,6 +86,7 @@
   "command.tacz_turrets.trusted_list": "%s joueur(s) de confiance : %s",
   "gui.tacz_turrets.allies": "Alliés",
   "gui.tacz_turrets.allies.ally": "Allié",
+  "gui.tacz_turrets.allies.team": "Équipe",
   "gui.tacz_turrets.allies.empty": "Aucun autre joueur en ligne.",
   "subtitles.tacz_turrets.turret_place": "Tourelle déployée",
   "subtitles.tacz_turrets.turret_pickup": "Tourelle récupérée",

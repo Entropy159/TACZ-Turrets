@@ -86,6 +86,7 @@
   "command.tacz_turrets.trusted_list": "%s người chơi được tin tưởng: %s",
   "gui.tacz_turrets.allies": "Đồng minh",
   "gui.tacz_turrets.allies.ally": "Đồng minh",
+  "gui.tacz_turrets.allies.team": "Đội",
   "gui.tacz_turrets.allies.empty": "Không có người chơi nào khác đang trực tuyến.",
   "subtitles.tacz_turrets.turret_place": "Tháp pháo được triển khai",
   "subtitles.tacz_turrets.turret_pickup": "Tháp pháo được thu hồi",

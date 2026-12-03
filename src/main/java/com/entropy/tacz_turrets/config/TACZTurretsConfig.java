@@ -379,6 +379,22 @@ public class TACZTurretsConfig {
         return type.isAvailable() && STATS[type.ordinal()].enabled.get();
     }
 
+    private static int serverEnabledTypes = -1;
+
+    public static int enabledTypes() {
+        int mask = 0;
+        for (TurretType type : TurretType.values()) if (enabled(type)) mask |= 1 << type.ordinal();
+        return mask;
+    }
+
+    public static void setServerEnabledTypes(int mask) {
+        serverEnabledTypes = mask;
+    }
+
+    public static boolean enabledOnServer(TurretType type) {
+        return (serverEnabledTypes >> type.ordinal() & 1) != 0;
+    }
+
     public static boolean requirePower(TurretType type) {
         return type.isAvailable() && STATS[type.ordinal()].requirePower.get();
     }

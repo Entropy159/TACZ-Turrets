@@ -3,18 +3,22 @@ package com.entropy.tacz_turrets.event;
 import com.entropy.tacz_turrets.TACZTurrets;
 import com.entropy.tacz_turrets.config.TACZTurretsConfig;
 import com.entropy.tacz_turrets.item.LaserDesignatorItem;
+import com.entropy.tacz_turrets.network.EnabledTurretsPacket;
+import com.entropy.tacz_turrets.network.TACZTurretsNetwork;
 import com.entropy.tacz_turrets.registry.ItemRegistry;
 import com.entropy.tacz_turrets.turret.RetaliateTargeting;
 import com.entropy.tacz_turrets.turret.SentryLoadout;
 import com.entropy.tacz_turrets.turret.SentrySpawn;
 import com.entropy.tacz_turrets.turret.TurretEntity;
 import com.entropy.tacz_turrets.turret.TurretType;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.AABB;
 //? if forge {
 import net.minecraftforge.event.AddReloadListenerEvent;
+import net.minecraftforge.event.OnDatapackSyncEvent;
 import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
@@ -28,6 +32,7 @@ import net.minecraftforge.registries.MissingMappingsEvent;
 /*import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
+import net.neoforged.neoforge.event.OnDatapackSyncEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
@@ -56,6 +61,13 @@ public class TurretEventHandler {
     public static void onAddReloadListeners(AddReloadListenerEvent event) {
         event.addListener(new SentryLoadout.Listener());
         event.addListener(new SentrySpawn.Listener());
+    }
+
+    @SubscribeEvent
+    public static void onDatapackSync(OnDatapackSyncEvent event) {
+        EnabledTurretsPacket packet = new EnabledTurretsPacket(TACZTurretsConfig.enabledTypes());
+        List<ServerPlayer> players = event.getPlayer() != null ? List.of(event.getPlayer()) : event.getPlayerList().getPlayers();
+        players.forEach(player -> TACZTurretsNetwork.sendToPlayer(player, packet));
     }
 
     @SubscribeEvent

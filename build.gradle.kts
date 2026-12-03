@@ -23,7 +23,7 @@ repositories {
     maven("https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/")
     maven("https://dl.cloudsmith.io/public/tslat/sbl/maven/")
     maven("https://maven.blamejared.com") {
-        content { includeGroup("mezz.jei") }
+        content { includeGroup("mezz.jei"); includeGroup("net.mezzdev.config") }
     }
     maven("https://maven.ftb.dev/releases") {
         content { includeGroup("dev.ftb.mods") }
@@ -67,6 +67,7 @@ dependencies {
     modCompileOnly("net.createmod.ponder:${mod.dep("ponder")}") { isTransitive = false }
     modCompileOnly("dev.engine-room.flywheel:${mod.dep("flywheel")}") { isTransitive = false }
     modLocalRuntime("mezz.jei:jei-$minecraft-$loader:${mod.dep("jei")}") { isTransitive = false }
+    if (!isForge) modLocalRuntime("net.mezzdev.config:mezz_config-$minecraft-$loader:0.5.6") { isTransitive = false }
 
     val taczNested = layout.buildDirectory.dir("tacz-jarjar/${mod.dep("tacz")}").get().asFile
     if (!taczNested.resolve(".done").exists()) {

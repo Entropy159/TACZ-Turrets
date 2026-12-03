@@ -86,6 +86,7 @@
   "command.tacz_turrets.trusted_list": "%s vertrauenswürdige Spieler: %s",
   "gui.tacz_turrets.allies": "Verbündete",
   "gui.tacz_turrets.allies.ally": "Verbündet",
+  "gui.tacz_turrets.allies.team": "Team",
   "gui.tacz_turrets.allies.empty": "Keine anderen Spieler online.",
   "subtitles.tacz_turrets.turret_place": "Geschützturm aufgestellt",
   "subtitles.tacz_turrets.turret_pickup": "Geschützturm eingesammelt",

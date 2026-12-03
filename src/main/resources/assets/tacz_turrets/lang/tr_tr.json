@@ -86,6 +86,7 @@
   "command.tacz_turrets.trusted_list": "%s güvenilen oyuncu: %s",
   "gui.tacz_turrets.allies": "Müttefikler",
   "gui.tacz_turrets.allies.ally": "Müttefik",
+  "gui.tacz_turrets.allies.team": "Takım",
   "gui.tacz_turrets.allies.empty": "Çevrim içi başka oyuncu yok.",
   "subtitles.tacz_turrets.turret_place": "Taret kuruldu",
   "subtitles.tacz_turrets.turret_pickup": "Taret toplandı",

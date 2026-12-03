@@ -87,7 +87,7 @@ public class TurretRenderer extends GeoEntityRenderer<TurretEntity> {
         poseStack.translate(0.0F, 0.0F, turret.getRecoilPush(partialTick));
 
         if (turret.hasGun()) {
-            if (turret.hasMinigun()) {
+            if (TimelessAPI.getGunDisplay(turret.getGunStack()).map(display -> display.getThirdPersonAnimation().equals("minigun")).orElse(false)) {
                 poseStack.mulPose(Axis.XN.rotationDegrees(90));
             }
             ThirdPersonMuzzleParticleManager.currentEntity = turret;

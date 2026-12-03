@@ -46,7 +46,6 @@ public class TurretScreen extends AbstractContainerScreen<TurretMenu> {
     private static final int BAR_BORDER = 0xFF373737;
     private static final int ENERGY_COLOR = 0xE08010;
     private static final int ALLY_ROW_HEIGHT = 11;
-    private static final int ALLY_LIST_WIDTH = 96;
     private static final int ALLY_MAX_ROWS = 8;
     private static final int ALLY_BUTTON_HEIGHT = 16;
 
@@ -193,9 +192,9 @@ public class TurretScreen extends AbstractContainerScreen<TurretMenu> {
     }
 
     private int allyListWidth() {
-        int width = Math.max(allyButtonWidth(), ALLY_LIST_WIDTH);
-        width = Math.max(width, font.width(Component.translatable("gui.tacz_turrets.allies.empty")) + 8);
-        int allyTag = font.width(Component.translatable("gui.tacz_turrets.allies.ally"));
+        int width = allyButtonWidth();
+        if (onlinePlayers().isEmpty()) return Math.max(width, font.width(Component.translatable("gui.tacz_turrets.allies.empty")) + 8);
+        int allyTag = Math.max(font.width(Component.translatable("gui.tacz_turrets.allies.ally")), font.width(Component.translatable("gui.tacz_turrets.allies.team")));
         for (PlayerInfo info : onlinePlayers()) {
             width = Math.max(width, 14 + font.width(info.getProfile().getName()) + 8 + allyTag + 4);
         }
@@ -249,10 +248,12 @@ public class TurretScreen extends AbstractContainerScreen<TurretMenu> {
             /*PlayerFaceRenderer.draw(graphics, info.getSkin(), x + 2, rowY + 1, 8);
             *///?}
             boolean ally = menu.isAlly(info.getProfile().getId());
-            graphics.drawString(font, info.getProfile().getName(), x + 13, rowY + 2, ally ? 0x40D040 : 0xC0C0C0, false);
-            if (ally) {
-                Component tag = Component.translatable("gui.tacz_turrets.allies.ally");
-                graphics.drawString(font, tag, x + width - 3 - font.width(tag), rowY + 2, 0x40D040, false);
+            boolean teammate = !ally && menu.isTeammate(info.getProfile().getId());
+            int color = ally ? 0x40D040 : teammate ? 0x55AAFF : 0xC0C0C0;
+            graphics.drawString(font, info.getProfile().getName(), x + 13, rowY + 2, color, false);
+            if (ally || teammate) {
+                Component tag = Component.translatable(ally ? "gui.tacz_turrets.allies.ally" : "gui.tacz_turrets.allies.team");
+                graphics.drawString(font, tag, x + width - 3 - font.width(tag), rowY + 2, color, false);
             }
         }
     }

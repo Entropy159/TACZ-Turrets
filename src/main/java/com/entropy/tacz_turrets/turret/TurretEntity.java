@@ -159,6 +159,7 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 public class TurretEntity extends Mob implements SmartBrainOwner<TurretEntity>, GeoEntity, MenuProvider {
     private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
@@ -597,10 +598,6 @@ public class TurretEntity extends Mob implements SmartBrainOwner<TurretEntity>, 
         return hasGun() ? (ModernKineticGunItem) getGunStack().getItem() : null;
     }
 
-    public boolean hasMinigun() {
-        return hasGun() && TimelessAPI.getGunDisplay(getGunStack()).map(display -> display.getThirdPersonAnimation().equals("minigun")).orElse(false);
-    }
-
     public boolean hasGun() {
         return getGunStack().getItem() instanceof ModernKineticGunItem;
     }
@@ -875,6 +872,11 @@ public class TurretEntity extends Mob implements SmartBrainOwner<TurretEntity>, 
     private void onTickServerSide() {
         if (!level().isClientSide()) {
             if (isSentry() && !rolled) rollLoadout(level().getBiome(blockPosition()));
+            if (!TACZTurretsConfig.enabled(getTurretType())) {
+                if (!isSentry()) dropContents();
+                discard();
+                return;
+            }
             if (!tracked) trackPlacement();
             BlockPos support = blockPosition().relative(getAttachFace());
             if (getAttachFace() != Direction.DOWN && !Block.isFaceFull(level().getBlockState(support).getCollisionShape(level(), support), getAttachFace().getOpposite())) setAttachFace(Direction.DOWN);
@@ -968,6 +970,7 @@ public class TurretEntity extends Mob implements SmartBrainOwner<TurretEntity>, 
         buf.writeByte(layout.columns);
         buf.writeUtf(getOwnerName());
         buf.writeCollection(getAllies(), (out, ally) -> out.writeUUID(ally));
+        buf.writeCollection(getTeammates(), (out, teammate) -> out.writeUUID(teammate));
         buf.writeBoolean(manages);
     }
 
@@ -1105,7 +1108,7 @@ public class TurretEntity extends Mob implements SmartBrainOwner<TurretEntity>, 
 
     @Override
     public @NotNull AbstractContainerMenu createMenu(int containerId, @NotNull Inventory playerInventory, @NotNull Player player) {
-        return new TurretMenu(containerId, playerInventory, this, TurretLayout.forType(getTurretType()), getOwnerName(), getAllies(), canInteract(player));
+        return new TurretMenu(containerId, playerInventory, this, TurretLayout.forType(getTurretType()), getOwnerName(), getAllies(), getTeammates(), canInteract(player));
     }
 
     public boolean canInteract(Player player) {
@@ -1417,6 +1420,17 @@ public class TurretEntity extends Mob implements SmartBrainOwner<TurretEntity>, 
         if (owner != null && server != null && TurretAllies.get(server).isAlly(owner, target.getUUID())) return true;
         //? if forge
         if (RECRUITS && owner != null && RecruitsCompat.isOwnRecruit(owner, target)) return true;
+        return isTeammate(target);
+    }
+
+    private Set<UUID> getTeammates() {
+        MinecraftServer server = level().getServer();
+        if (server == null) return Set.of();
+        return server.getPlayerList().getPlayers().stream().filter(this::isTeammate).map(Player::getUUID).collect(Collectors.toSet());
+    }
+
+    private boolean isTeammate(LivingEntity target) {
+        MinecraftServer server = level().getServer();
         if (!TACZTurretsConfig.RESPECT_TEAMS.get()) return false;
         if (owner != null && server != null && target instanceof Player && isPartyAlly(server, target.getUUID())) return true;
         if (target.getTeam() == null) return false;

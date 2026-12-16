@@ -65,7 +65,7 @@ The Steel turret is for the [Immersive Engineering](https://www.curseforge.com/m
 
 The Basic, Advanced, Elite and Ultimate turrets are for the [Mekanism](https://www.curseforge.com/minecraft/mc-mods/mekanism) mod.
 
-The Oritech turret is for the [Oritech](https://www.curseforge.com/minecraft/mc-mods/oritech) mod on NeoForge 1.21.1.
+The Oritech turret is for the [Oritech](https://www.curseforge.com/minecraft/mc-mods/oritech) mod on NeoForge 1.21.1, or [Oritech Backported](https://www.curseforge.com/minecraft/mc-mods/oritech-backported) on Forge 1.20.1.
 
 Each turret uses the stats below. Fire rate stats are off by default and need `fireRateStats`. Turn on `identicalTurrets` to give them all the Modern turret's stats and recipe.
 

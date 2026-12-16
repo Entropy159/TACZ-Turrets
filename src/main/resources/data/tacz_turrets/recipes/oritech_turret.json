@@ -1,0 +1,49 @@
+{
+  "conditions": [
+    {
+      "type": "tacz_turrets:turret_enabled",
+      "turret": "oritech",
+      "identical": false
+    }
+  ],
+  "type": "tacz:gun_smith_table_crafting",
+  "materials": [
+    {
+      "item": {
+        "tag": "forge:ingots/steel"
+      },
+      "count": 24
+    },
+    {
+      "item": {
+        "tag": "forge:ingots/nickel"
+      },
+      "count": 8
+    },
+    {
+      "item": {
+        "item": "oritech:machine_plating_block"
+      },
+      "count": 4
+    },
+    {
+      "item": {
+        "item": "oritech:motor"
+      },
+      "count": 2
+    },
+    {
+      "item": {
+        "item": "oritech:processing_unit"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "type": "custom",
+    "group": "tacz_turrets:turrets",
+    "item": {
+      "item": "tacz_turrets:oritech_turret"
+    }
+  }
+}

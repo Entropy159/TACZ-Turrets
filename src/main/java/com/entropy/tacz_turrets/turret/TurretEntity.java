@@ -89,6 +89,7 @@ import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.AABB;
@@ -205,6 +206,8 @@ public class TurretEntity extends Mob implements SmartBrainOwner<TurretEntity>, 
     private int lastTargetTick = -100;
     private boolean wasTurning = false;
     private int lastPanTick = -100;
+    private Vec3 restPos;
+    private BlockState restState;
     private TurretEnableType enableType = TurretEnableType.ALWAYS_ON;
     private TurretMode mode = TurretMode.AGGRESSIVE;
     private PlayerTargeting playerTargeting = PlayerTargeting.RETALIATE;
@@ -1581,8 +1584,21 @@ public class TurretEntity extends Mob implements SmartBrainOwner<TurretEntity>, 
     }
 
     @Override
+    public void travel(@NotNull Vec3 input) {
+        BlockState support = level().isClientSide() || !onGround() || getRemainingFireTicks() >= 0 ? null : mainSupportingBlockPos.map(level()::getBlockState).orElse(null);
+        if (support != null && support == restState && position().equals(restPos)) {
+            support.getBlock().stepOn(level(), mainSupportingBlockPos.get(), support, this);
+            checkInsideBlocks();
+            return;
+        }
+        super.travel(input);
+        restPos = position();
+        restState = onGround() ? mainSupportingBlockPos.map(level()::getBlockState).orElse(null) : null;
+    }
+
+    @Override
     public void move(@NotNull MoverType type, @NotNull Vec3 movement) {
-        super.move(type, type == MoverType.SELF ? new Vec3(0.0D, Math.min(movement.y, 0.0D), 0.0D) : movement);
+        super.move(type, type == MoverType.SELF ? new Vec3(0.0D, isNoGravity() ? 0.0D : Math.min(movement.y, 0.0D), 0.0D) : movement);
     }
 
     @Override
